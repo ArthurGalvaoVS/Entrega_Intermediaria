@@ -48,7 +48,7 @@ def formatar_cotacao(dados: dict, descricao: str) -> str:
 def exibir_menu():
     """Exibe o menu de seleção de moedas."""
     print("\n" + "=" * 45)
-    print("       💰  COTAÇÃO DE MOEDAS - AwesomeAPI")
+    print("  COTAÇÃO DE MOEDAS - AwesomeAPI")
     print("=" * 45)
     print("  Escolha a moeda para consultar:\n")
     for numero, (_, descricao) in MOEDAS_DISPONIVEIS.items():
@@ -66,27 +66,27 @@ def main():
         escolha = input("\n  Digite sua opção: ").strip()
 
         if escolha == "0":
-            print("\n  Até logo! 👋\n")
+            print("\n  Até logo! \n")
             break
 
         if escolha not in MOEDAS_DISPONIVEIS:
-            print("\n  ⚠️  Opção inválida. Tente novamente.")
+            print("\n  Opção inválida. Tente novamente.")
             continue
 
         par, descricao = MOEDAS_DISPONIVEIS[escolha]
 
         try:
-            print(f"\n  🔄 Buscando cotação de {descricao}...")
+            print(f"\n Buscando cotação de {descricao}...")
             dados = buscar_cotacao(par)
             print(formatar_cotacao(dados, descricao))
         except requests.exceptions.ConnectionError:
-            print("\n  ❌ Erro: sem conexão com a internet.")
+            print("\n   Erro: sem conexão com a internet.")
         except requests.exceptions.Timeout:
-            print("\n  ❌ Erro: a requisição demorou muito (timeout).")
+            print("\n  Erro: a requisição demorou muito (timeout).")
         except requests.exceptions.HTTPError as e:
-            print(f"\n  ❌ Erro HTTP: {e}")
+            print(f"\n   Erro HTTP: {e}")
         except (KeyError, ValueError) as e:
-            print(f"\n  ❌ Erro ao processar os dados: {e}")
+            print(f"\n  Erro ao processar os dados: {e}")
 
         input("\n  Pressione Enter para continuar...")
 
